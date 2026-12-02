@@ -298,7 +298,7 @@ function render() {
     return subtotal + (guest?.count || 0);
   }, 0), 0);
   els.summary.textContent = `${state.tables.length} 桌 · ${seatedCount} 位已安排`;
-  els.tableCanvas.style.transform = `scale(${state.zoom})`;
+  els.tableCanvas.style.transform = 'none';
 }
 
 let draggedGuestId = null;
