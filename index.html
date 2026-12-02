@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>婚禮桌位安排小工具</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">善化贊美酒店 · WEDDING SEATING</p>
+      <h1>桌位安排</h1>
+    </div>
+    <div class="actions">
+      <label class="button secondary" for="csvFile">匯入 CSV</label>
+      <input id="csvFile" type="file" accept=".csv,text/csv" hidden />
+      <button id="addTableBtn" class="button primary" type="button">＋ 新增桌位</button>
+      <button id="copyImageBtn" class="button secondary" type="button">複製圖片</button>
+      <button id="resetBtn" class="button icon-button" type="button" title="清除全部資料">↻</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div>
+          <span class="section-label">賓客名單</span>
+          <strong id="guestCount">0 位賓客</strong>
+        </div>
+        <button id="exportGuestsBtn" class="text-button" type="button">匯出座位</button>
+      </div>
+
+      <div class="filter-row">
+        <input id="searchInput" type="search" placeholder="搜尋姓名或備註" aria-label="搜尋賓客" />
+        <select id="groupFilter" aria-label="篩選組別">
+          <option value="">全部組別</option>
+        </select>
+      </div>
+
+      <div id="unseatedList" class="guest-list dropzone" data-table-id="unseated">
+        <div class="empty-state">匯入 CSV 後，賓客會出現在這裡</div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <span class="section-label">會場配置</span>
+          <strong id="summary">0 桌 · 0 位已安排</strong>
+        </div>
+      </div>
+      <div id="canvasViewport" class="canvas-viewport">
+        <div id="tableCanvas" class="table-canvas"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="tableDialog">
+    <form id="tableForm" method="dialog">
+      <h2>桌位設定</h2>
+      <input id="tableName" name="tableName" type="text" maxlength="30" required placeholder="例如：A桌" />
+      <label>座位上限
+        <input id="tableCapacity" name="tableCapacity" type="number" min="1" max="30" value="10" required />
+      </label>
+      <div class="dialog-actions">
+        <button id="cancelTableBtn" class="button secondary" type="button">取消</button>
+        <button class="button primary" type="submit">儲存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
